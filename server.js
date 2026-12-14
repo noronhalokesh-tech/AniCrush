@@ -183,7 +183,7 @@ const mailer = MAIL_ON ? nodemailer.createTransport({
   auth: { user: process.env.SMTP_USER, pass: process.env.SMTP_PASS },
   connectionTimeout: 15000, greetingTimeout: 15000, socketTimeout: 20000      // fail fast (a blocked port would otherwise hang for minutes)
 }) : null;
-const CODE_MINUTES = 10, CODE_TRIES = 5;
+const CODE_MINUTES = Number(process.env.CODE_MINUTES || 30), CODE_TRIES = 5;
 const codes = new Map();     // 'reg:id' / 'rst:id' -> { hash, exp, tries, extra }
 setInterval(() => { const t = Date.now(); for (const [k, v] of codes) if (v.exp < t) codes.delete(k); }, 60000).unref();
 
